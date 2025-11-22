@@ -5,10 +5,12 @@ import { MaterialIcons } from "@expo/vector-icons";
 import Tasks from "../screens/Tasks";
 import Errors from "../screens/Errors";
 import SignOut from "../screens/SignOut";
-import { t } from "i18next";
+import { useTranslation } from "react-i18next";
 const Tab = createBottomTabNavigator();
 
 const BottomTabs = ({ userRole }: any) => {
+    const { t } = useTranslation();
+
   return (
 
     <Tab.Navigator
@@ -36,12 +38,12 @@ const BottomTabs = ({ userRole }: any) => {
         tabBarInactiveTintColor: '#757575',
       })}
     >
-      <Tab.Screen name={t('signin.bottomtab1')} component={Tasks} />
+      <Tab.Screen name="Tasks" component={Tasks}   options={{ title: t("signin.bottomtab1") }}/>
       {userRole === 'admin' && (
-        <Tab.Screen  name ={t('signin.bottomtab2')} component={Errors} />
+        <Tab.Screen  name ="Errors" component={Errors}  options={{ title: t("signin.bottomtab2") }}/>
       )}
       <Tab.Screen
-        name={t('signin.bottomtab3')} component={SignOut} />
+        name="SignOut" component={SignOut} options={{ title: t("signin.bottomtab3") }} />
 
     </Tab.Navigator>
   );

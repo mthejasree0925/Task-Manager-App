@@ -2,7 +2,7 @@
 import React from 'react';
 import { FlatList, View, Text, TouchableOpacity, StyleSheet, Platform, PlatformColor } from 'react-native';
 import { Card } from './Card';
-import { t } from 'i18next';
+import { useTranslation } from 'react-i18next';
 
 type FlatListProps<T> = {
   data: T[];
@@ -25,6 +25,7 @@ export function FlastListComponent<T>({
   onDelete,
   isEditable = false,
 }: FlatListProps<T>) {
+  const { t } = useTranslation();
 
   return (
     <FlatList
