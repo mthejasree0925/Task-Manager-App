@@ -16,7 +16,7 @@ import { useTranslation } from 'react-i18next';
 
 
 export default function SignIn() {
-   const { t, i18n } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   const switchLanguage = (lang) => {
     i18n.changeLanguage(lang);
@@ -75,9 +75,13 @@ export default function SignIn() {
     }
     // after validating user login
     try {
-      await AsyncStorage.setItem('@user_email', user.email);
-      await AsyncStorage.setItem('@user_role', user.role);
-      await AsyncStorage.setItem('@user_logged_in', 'true');
+      await AsyncStorage.multiSet([
+        ['@user_email', user.email],
+        ['@user_role', user.role],
+        ['@user_logged_in', 'true'],
+      ]);
+
+
       // navigate to authenticated screen
       if (user) {
         navigation.navigate("Tasks", { role: user })
@@ -97,7 +101,7 @@ export default function SignIn() {
         <Text style={styles.title} accessibilityLabel='title'>{t('signin.mainTitle')}</Text>
         <TextInput
           style={styles.input}
-          placeholder= {t('signin.email')}
+          placeholder={t('signin.email')}
           autoCapitalize="none"
           keyboardType="email-address"
           value={email}

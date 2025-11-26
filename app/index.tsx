@@ -3,7 +3,7 @@ import React from 'react';
 import StorybookUI from '../.rnstorybook';
 import MyApp from '../App';
 
-const isStorybook = process.env.EXPO_PUBLIC_STORYBOOK_ENABLED === 'ture';
+const isStorybook = process.env.EXPO_PUBLIC_STORYBOOK_ENABLED === 'true';
 
 export default function HomeScreen() {
   return isStorybook ? <StorybookUI /> : <MyApp />;
